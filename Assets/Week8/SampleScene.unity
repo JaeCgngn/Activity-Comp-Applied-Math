@@ -1104,7 +1104,7 @@ SpriteRenderer:
   m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.32999775, g: 1, b: 0.18396229, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -1140,9 +1140,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ae811d0bcd56244ab3a9d554c993ffd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  slideSpeed: 10
   health: 100
-  healthText: {fileID: 0}
   hitDamage: 5
+  healthText: {fileID: 602030803}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

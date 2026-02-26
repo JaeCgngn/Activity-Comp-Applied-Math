@@ -54,16 +54,23 @@ public class ItemSpawner : MonoBehaviour
 
     private void Update()
     {
-        for (int i = items.Count - 1; i >= 0; i--)
-        {
-            items[i].MoveForward(speed * Time.deltaTime);
 
-            if (items[i].itemPosition.z <= 0f)
-            {
-                Destroy(items[i].gameObject);
-                items.RemoveAt(i);
-            }
+        for (int i = items.Count - 1; i >= 0; i--)
+    {
+        if (items[i] == null)
+        {
+            items.RemoveAt(i);
+            continue;
         }
+
+        items[i].MoveForward(speed * Time.deltaTime);
+
+        if (items[i].itemPosition.z <= 0f)
+        {
+            Destroy(items[i].gameObject);
+            items.RemoveAt(i);
+        }
+    }
 
         // transform.position = GetRandomLocation();
 
