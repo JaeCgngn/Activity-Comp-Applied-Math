@@ -9,7 +9,11 @@ public class Item : MonoBehaviour
 
     private float spawnZ;
     private float startY = 5f;
-    private float endY = -3f;
+    private float endY = -3.5f;
+    
+
+    private PlayerMovement playerMovement;
+
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -17,6 +21,11 @@ public class Item : MonoBehaviour
         {
             spriteRenderer.color = GetRandomColor();
         }
+    }
+
+    private void Start()
+    {
+        playerMovement = FindFirstObjectByType<PlayerMovement>();
     }
 
     private void Update()
@@ -30,12 +39,13 @@ public class Item : MonoBehaviour
         transform.localScale = Vector3.one * perspective;
 
         float t = 1f - (itemPosition.z / spawnZ);
-        itemPosition.y = Mathf.Lerp(5f, -3f, t);
+        itemPosition.y = Mathf.Lerp(startY, endY, t);
 
         Vector2 projectedPosition = new Vector2(itemPosition.x, itemPosition.y) * perspective;
 
         transform.position = projectedPosition;
 
+        CheckCollision();
         
     }
 
@@ -57,5 +67,23 @@ public class Item : MonoBehaviour
     {
         itemPosition.z -= amount;
     }
+
+    void CheckCollision()
+    {
+        if (playerMovement == null) return;
+
+        if (itemPosition.z <= 2f)
+        {
+            float laneDifference = Mathf.Abs(itemPosition.x - playerMovement.CurrentLaneX());
+            float yDifference = Mathf.Abs(transform.position.y - playerMovement.transform.position.y);
+
+            if (laneDifference < 0.5f && yDifference < 1f)
+            {
+                playerMovement.TakeDamage(5);
+                Destroy(gameObject);
+            }
+        }
+    }
+
 
 }
